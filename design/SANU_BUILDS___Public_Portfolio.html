@@ -1,0 +1,794 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SANU BUILDS — Creative Technology Studio</title>
+  <meta name="description" content="SANU BUILDS is a creative technology studio specializing in Android App Development, Website Development, 3D Animation, 3D Product Modeling, and AI Agents &amp; Automation.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="79b454cd4fb793ad===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#000000',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B1B1E',
+        'on-primary-container': '#E4E1E6',
+        'secondary': '#3E6A00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#B9F079',
+        'on-secondary-container': '#1E3700',
+        'lime-accent': '#476800',
+        'on-lime-accent': '#FFFFFF',
+        'lime-accent-container': '#BFF365',
+        'on-lime-accent-container': '#131F00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FBF8FF',
+        'on-background': '#1A1B22',
+        'surface': '#FFFFFF',
+        'surface-dim': '#DAD9E3',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F2FD',
+        'surface-container': '#EEEDF7',
+        'surface-container-high': '#E8E7F1',
+        'surface-container-highest': '#E3E1EC',
+        'on-surface': '#1A1B22',
+        'surface-variant': '#E4E1E7',
+        'on-surface-variant': '#47464B',
+        'outline': '#77767B',
+        'outline-variant': '#C8C5CB',
+        'inverse-surface': '#2F3038',
+        'inverse-on-surface': '#F1EFFA',
+        'inverse-primary': '#C8C5CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Mona Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Fragment+Mono&amp;family=Mona+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 300ms cubic-bezier(0.2, 0, 0, 1), transform 300ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-lime-accent-container selection:text-on-lime-accent-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Header Navigation -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#home" class="inline-flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-lime-accent-container border border-lime-accent" aria-hidden="true"></span>
+          <span class="font-headline text-title-md tracking-tight text-on-surface" data-design-text-token="title-md">SANU BUILDS</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#home" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Home</a>
+          <a href="#about" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About</a>
+          <a href="#services" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Services</a>
+          <a href="#projects" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Projects</a>
+          <a href="#studio-3d" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">3D Studio</a>
+          <a href="#ai-solutions" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">AI Solutions</a>
+          <a href="#updates" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Updates</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent focus-visible:ring-offset-2">
+            <span data-design-text-token="label-lg">Contact</span>
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface text-on-surface transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav-drawer" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-outline-variant bg-surface px-page-margin py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="#home" class="mobile-nav-link py-2 font-label text-label-lg text-on-surface hover:text-lime-accent">Home</a>
+          <a href="#about" class="mobile-nav-link py-2 font-label text-label-lg text-on-surface hover:text-lime-accent">About</a>
+          <a href="#services" class="mobile-nav-link py-2 font-label text-label-lg text-on-surface hover:text-lime-accent">Services</a>
+          <a href="#projects" class="mobile-nav-link py-2 font-label text-label-lg text-on-surface hover:text-lime-accent">Projects</a>
+          <a href="#studio-3d" class="mobile-nav-link py-2 font-label text-label-lg text-on-surface hover:text-lime-accent">3D Studio</a>
+          <a href="#ai-solutions" class="mobile-nav-link py-2 font-label text-label-lg text-on-surface hover:text-lime-accent">AI Solutions</a>
+          <a href="#updates" class="mobile-nav-link py-2 font-label text-label-lg text-on-surface hover:text-lime-accent">Updates</a>
+          <a href="#contact" class="mobile-nav-link mt-2 inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+
+      <!-- 1. HOME / HERO SECTION -->
+      <section id="home" class="bg-surface border-b border-outline-variant">
+        <div class="max-w-6xl mx-auto px-page-margin py-16 md:py-24">
+          <div class="max-w-3xl flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-lime-accent-container text-on-lime-accent-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Creative Technology Studio</span>
+              </span>
+              <span id="supabase-status-badge" data-component-id="badge-neutral" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant font-label text-label-sm">
+                <span data-design-text-token="label-sm">Awaiting Supabase config</span>
+              </span>
+            </div>
+
+            <h1 id="hero-headline" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+              Software, 3D visuals, and AI systems built with clarity.
+            </h1>
+
+            <p id="hero-subheadline" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              SANU BUILDS partners with founders and teams to design and engineer Android applications, modern websites, 3D product animations, and custom AI automation workflows.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg">Start a project</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span data-design-text-token="label-lg">Explore services</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ABOUT SECTION -->
+      <section id="about" class="reveal-section border-b border-outline-variant bg-background">
+        <div class="max-w-6xl mx-auto px-page-margin py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-lime-accent" data-design-text-token="label-sm">ABOUT THE STUDIO</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                Engineering meets spatial craft.
+              </h2>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <p id="about-copy" class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                Led by Sanu Singh, SANU BUILDS brings together mobile software engineering, web architecture, 3D product visualization, and practical AI agents under one independent studio. Every engagement focuses on reliable execution, clean interfaces, and measurable utility.
+              </p>
+
+              <!-- Dynamic Skills from Supabase `skills` table -->
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Core capabilities &amp; stack</h3>
+                <div id="skills-container" class="flex flex-wrap gap-gutter-sm">
+                  <div class="w-full p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                      Published skills from Supabase will appear here once connected.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SERVICES SECTION -->
+      <section id="services" class="reveal-section border-b border-outline-variant bg-surface">
+        <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-sm text-lime-accent" data-design-text-token="label-sm">SERVICES</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Focused disciplines for modern digital products.
+            </h2>
+          </div>
+
+          <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface border border-outline-variant transition-colors duration-state-change hover:border-primary">
+              <header class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">android</span>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Android App Development</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Native Android applications built for speed, offline resilience, and intuitive mobile UX.
+              </p>
+            </article>
+
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface border border-outline-variant transition-colors duration-state-change hover:border-primary">
+              <header class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">web</span>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Website Development</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Fast, responsive, standards-compliant websites and web applications tailored to your brand.
+              </p>
+            </article>
+
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface border border-outline-variant transition-colors duration-state-change hover:border-primary">
+              <header class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">animation</span>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">3D Animation</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Studio-lit motion sequences, product reveals, and technical storytelling in 3D space.
+              </p>
+            </article>
+
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface border border-outline-variant transition-colors duration-state-change hover:border-primary">
+              <header class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">deployed_code</span>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">3D Product Modeling</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Clean, physically accurate 3D assets, shaders, and renders ready for web, print, or AR.
+              </p>
+            </article>
+
+            <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface border border-outline-variant transition-colors duration-state-change hover:border-primary">
+              <header class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-on-surface" aria-hidden="true">smart_toy</span>
+                <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">AI Agents &amp; Automation</h3>
+              </header>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Practical AI workflows, tool-calling agents, and automated pipelines that remove repetitive work.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROJECTS SECTION (Supabase-driven, zero demo data) -->
+      <section id="projects" class="reveal-section border-b border-outline-variant bg-background">
+        <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-sm text-lime-accent" data-design-text-token="label-sm">PROJECTS</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Selected published work.
+            </h2>
+          </div>
+
+          <div id="projects-container">
+            <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="flex flex-col gap-gutter-sm p-gutter-xl rounded-lg bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">folder_open</span>
+                <h3 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">No published projects yet</h3>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                Published records from the Supabase <span class="font-label text-label-sm">projects</span> table will render here automatically. No placeholder or demo projects are shown.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 3D STUDIO SECTION (Supabase-driven, zero demo data) -->
+      <section id="studio-3d" class="reveal-section border-b border-outline-variant bg-surface">
+        <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-sm text-lime-accent" data-design-text-token="label-sm">3D STUDIO</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              3D Animation &amp; Product Modeling.
+            </h2>
+          </div>
+
+          <div id="studio-3d-container">
+            <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="flex flex-col gap-gutter-sm p-gutter-xl rounded-lg bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">view_in_ar</span>
+                <h3 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">No published 3D reels or models yet</h3>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                Published 3D showcases and reels from Supabase <span class="font-label text-label-sm">videos</span> and <span class="font-label text-label-sm">projects</span> will appear here once available.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. AI SOLUTIONS SECTION (Supabase-driven, zero demo data) -->
+      <section id="ai-solutions" class="reveal-section border-b border-outline-variant bg-background">
+        <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-sm text-lime-accent" data-design-text-token="label-sm">AI SOLUTIONS</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              AI Agents &amp; Workflow Automation.
+            </h2>
+          </div>
+
+          <div id="ai-solutions-container">
+            <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="flex flex-col gap-gutter-sm p-gutter-xl rounded-lg bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">memory</span>
+                <h3 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">No published AI solutions yet</h3>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                Published AI agent architectures and automation case studies from Supabase will appear here automatically.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. UPDATES SECTION (Supabase-driven, zero demo data) -->
+      <section id="updates" class="reveal-section border-b border-outline-variant bg-surface">
+        <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <span class="font-label text-label-sm text-lime-accent" data-design-text-token="label-sm">UPDATES</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              Studio notes &amp; releases.
+            </h2>
+          </div>
+
+          <div id="updates-container">
+            <article data-component-id="card-filled" data-component-type="card" data-component-variant="filled" class="flex flex-col gap-gutter-sm p-gutter-xl rounded-lg bg-surface-container-low border border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">article</span>
+                <h3 class="font-title text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">No published updates yet</h3>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+                Studio announcements and release notes from the Supabase <span class="font-label text-label-sm">updates</span> table will appear here when published.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CONTACT SECTION -->
+      <section id="contact" class="reveal-section bg-background">
+        <div class="max-w-6xl mx-auto px-page-margin py-section">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Direct Contact & Social Links -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-lime-accent" data-design-text-token="label-sm">CONTACT</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                  Let&#39;s Build Something Together.
+                </h2>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Share your scope, timeline, or question. Messages are stored securely in Supabase for direct follow-up, or reach out immediately by email.
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <a href="mailto:sanusinghseller@gmail.com" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center sm:justify-start gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-lime-accent-container text-on-lime-accent-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent focus-visible:ring-offset-2 w-fit">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                  <span data-design-text-token="label-lg">sanusinghseller@gmail.com</span>
+                </a>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <a href="https://youtube.com/@sanubuilds" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_display</span>
+                    <span data-design-text-token="label-lg">YouTube</span>
+                  </a>
+
+                  <a href="https://in.linkedin.com/in/sanu-singh-821017423/en" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">work</span>
+                    <span data-design-text-token="label-lg">LinkedIn</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Functional Contact Form -->
+            <div class="lg:col-span-7">
+              <form id="contact-form" novalidate class="p-gutter-lg md:p-gutter-xl rounded-lg bg-surface border border-outline-variant flex flex-col gap-gutter-md">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Full name</span>
+                    <input id="contact-name" name="name" type="text" required autocomplete="name" placeholder="Your name" aria-describedby="contact-name-error" class="w-full px-gutter-md py-3 rounded-DEFAULT bg-surface border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                    <span id="contact-name-error" role="alert" class="hidden font-label text-label-sm text-error"></span>
+                  </label>
+
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Email address</span>
+                    <input id="contact-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@company.com" aria-describedby="contact-email-error" class="w-full px-gutter-md py-3 rounded-DEFAULT bg-surface border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                    <span id="contact-email-error" role="alert" class="hidden font-label text-label-sm text-error"></span>
+                  </label>
+                </div>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Service needed</span>
+                  <select id="contact-service" name="service" class="w-full px-gutter-md py-3 rounded-DEFAULT bg-surface border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                    <option value="Android App Development">Android App Development</option>
+                    <option value="Website Development">Website Development</option>
+                    <option value="3D Animation">3D Animation</option>
+                    <option value="3D Product Modeling">3D Product Modeling</option>
+                    <option value="AI Agents &amp; Automation">AI Agents &amp; Automation</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                  </select>
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Project details</span>
+                  <textarea id="contact-message" name="message" rows="4" required placeholder="Tell me what you are building, your goals, and timeline..." aria-describedby="contact-message-error" class="w-full px-gutter-md py-3 rounded-DEFAULT bg-surface border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+                  <span id="contact-message-error" role="alert" class="hidden font-label text-label-sm text-error"></span>
+                </label>
+
+                <!-- Feedback Banner -->
+                <div id="contact-feedback" role="status" aria-live="polite" class="hidden p-gutter-md rounded-DEFAULT border font-body text-body-md"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-2">
+                  <span class="font-label text-label-sm text-on-surface-variant">Saves directly to Supabase contact_messages</span>
+                  <button id="contact-submit-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-accent focus-visible:ring-offset-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                    <span id="contact-submit-label" data-design-text-token="label-lg">Send message</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">SANU BUILDS</span>
+          <span class="font-label text-label-sm text-on-surface-variant">© 2026</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="mailto:sanusinghseller@gmail.com" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">sanusinghseller@gmail.com</a>
+          <a href="https://youtube.com/@sanubuilds" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">YouTube</a>
+          <a href="https://in.linkedin.com/in/sanu-singh-821017423/en" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Supabase JS Client (UMD for file:// and static hosting compatibility) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // SUPABASE CONFIGURATION
+      // Replace these placeholders with your existing Supabase Project URL
+      // and public anon key (NEVER use service_role key in client-side code).
+      // =========================================================================
+      var SUPABASE_CONFIG = {
+        url: '',
+        anonKey: ''
+      };
+
+      var supabaseClient = null;
+      var statusBadge = document.getElementById('supabase-status-badge');
+
+      if (
+        SUPABASE_CONFIG.url &&
+        SUPABASE_CONFIG.anonKey &&
+        window.supabase &&
+        typeof window.supabase.createClient === 'function'
+      ) {
+        supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+        if (statusBadge) {
+          statusBadge.innerHTML = '<span data-design-text-token="label-sm">Live Supabase Data</span>';
+        }
+      }
+
+      // Mobile Navigation Toggle
+      var menuToggle = document.getElementById('mobile-menu-toggle');
+      var mobileDrawer = document.getElementById('mobile-nav-drawer');
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', function () {
+          var isOpen = !mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden');
+          menuToggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.classList.add('hidden');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Helper to escape HTML safely
+      function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Load Published Content from Existing Supabase Tables
+      async function loadPublicContent() {
+        if (!supabaseClient) return;
+
+        try {
+          var results = await Promise.allSettled([
+            supabaseClient.from('site_settings').select('*').limit(1),
+            supabaseClient.from('skills').select('*').eq('published', true).order('sort_order', { ascending: true }),
+            supabaseClient.from('services').select('*').eq('published', true).order('sort_order', { ascending: true }),
+            supabaseClient.from('projects').select('*').eq('published', true).order('created_at', { ascending: false }),
+            supabaseClient.from('videos').select('*').eq('published', true).order('created_at', { ascending: false }),
+            supabaseClient.from('updates').select('*').eq('published', true).order('created_at', { ascending: false })
+          ]);
+
+          // Site settings
+          if (results[0].status === 'fulfilled' && results[0].value.data && results[0].value.data.length > 0) {
+            var settings = results[0].value.data[0];
+            if (settings.hero_headline) document.getElementById('hero-headline').textContent = settings.hero_headline;
+            if (settings.hero_subheadline) document.getElementById('hero-subheadline').textContent = settings.hero_subheadline;
+            if (settings.about_text) document.getElementById('about-copy').textContent = settings.about_text;
+          }
+
+          // Skills
+          if (results[1].status === 'fulfilled' && results[1].value.data && results[1].value.data.length > 0) {
+            var skillsContainer = document.getElementById('skills-container');
+            skillsContainer.innerHTML = results[1].value.data.map(function (skill) {
+              return '<span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant font-label text-label-sm text-on-surface">' +
+                escapeHtml(skill.name || skill.title) +
+              '</span>';
+            }).join('');
+          }
+
+          // Projects, 3D Studio, AI Solutions
+          if (results[3].status === 'fulfilled' && results[3].value.data) {
+            var allProjects = results[3].value.data;
+            var projectsEl = document.getElementById('projects-container');
+            var studio3dEl = document.getElementById('studio-3d-container');
+            var aiEl = document.getElementById('ai-solutions-container');
+
+            var generalProjects = allProjects.filter(function (p) {
+              var cat = (p.category || '').toLowerCase();
+              return cat.indexOf('3d') === -1 && cat.indexOf('ai') === -1;
+            });
+            var threeDProjects = allProjects.filter(function (p) {
+              return (p.category || '').toLowerCase().indexOf('3d') !== -1;
+            });
+            var aiProjects = allProjects.filter(function (p) {
+              return (p.category || '').toLowerCase().indexOf('ai') !== -1;
+            });
+
+            if (generalProjects.length > 0) {
+              projectsEl.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">' +
+                generalProjects.map(renderProjectCard).join('') + '</div>';
+            }
+            if (threeDProjects.length > 0) {
+              studio3dEl.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">' +
+                threeDProjects.map(renderProjectCard).join('') + '</div>';
+            }
+            if (aiProjects.length > 0) {
+              aiEl.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">' +
+                aiProjects.map(renderProjectCard).join('') + '</div>';
+            }
+          }
+
+          // Videos (append to 3D Studio if present)
+          if (results[4].status === 'fulfilled' && results[4].value.data && results[4].value.data.length > 0) {
+            var studioEl = document.getElementById('studio-3d-container');
+            var videoCards = results[4].value.data.map(function (v) {
+              return '<article class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface border border-outline-variant">' +
+                '<div class="flex flex-col gap-gutter-xs">' +
+                  '<span class="font-label text-label-sm text-lime-accent">VIDEO</span>' +
+                  '<h3 class="font-title text-title-lg text-on-surface">' + escapeHtml(v.title) + '</h3>' +
+                  (v.description ? '<p class="font-body text-body-md text-on-surface-variant">' + escapeHtml(v.description) + '</p>' : '') +
+                '</div>' +
+                (v.url ? '<a href="' + escapeHtml(v.url) + '" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-surface underline">Watch video</a>' : '') +
+              '</article>';
+            }).join('');
+            studioEl.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">' + videoCards + '</div>';
+          }
+
+          // Updates
+          if (results[5].status === 'fulfilled' && results[5].value.data && results[5].value.data.length > 0) {
+            var updatesEl = document.getElementById('updates-container');
+            updatesEl.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">' +
+              results[5].value.data.map(function (u) {
+                return '<article class="flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-surface border border-outline-variant">' +
+                  '<span class="font-label text-label-sm text-on-surface-variant">' + escapeHtml((u.created_at || '').slice(0, 10)) + '</span>' +
+                  '<h3 class="font-title text-title-lg text-on-surface">' + escapeHtml(u.title) + '</h3>' +
+                  '<p class="font-body text-body-md text-on-surface-variant">' + escapeHtml(u.content || u.summary) + '</p>' +
+                '</article>';
+              }).join('') + '</div>';
+          }
+        } catch (err) {
+          // Keep honest empty states on read failure
+        }
+      }
+
+      function renderProjectCard(p) {
+        return '<article class="flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-surface border border-outline-variant">' +
+          '<div class="flex flex-col gap-gutter-xs">' +
+            (p.category ? '<span class="font-label text-label-sm text-lime-accent">' + escapeHtml(p.category.toUpperCase()) + '</span>' : '') +
+            '<h3 class="font-title text-title-lg text-on-surface">' + escapeHtml(p.title) + '</h3>' +
+            (p.description ? '<p class="font-body text-body-md text-on-surface-variant">' + escapeHtml(p.description) + '</p>' : '') +
+          '</div>' +
+          (p.live_url || p.url ? '<a href="' + escapeHtml(p.live_url || p.url) + '" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-on-surface underline">View project</a>' : '') +
+        '</article>';
+      }
+
+      loadPublicContent();
+
+      // Contact Form Validation & Supabase Submission
+      var form = document.getElementById('contact-form');
+      var nameInput = document.getElementById('contact-name');
+      var emailInput = document.getElementById('contact-email');
+      var serviceInput = document.getElementById('contact-service');
+      var messageInput = document.getElementById('contact-message');
+      var nameErr = document.getElementById('contact-name-error');
+      var emailErr = document.getElementById('contact-email-error');
+      var messageErr = document.getElementById('contact-message-error');
+      var feedbackEl = document.getElementById('contact-feedback');
+      var submitBtn = document.getElementById('contact-submit-btn');
+      var submitLabel = document.getElementById('contact-submit-label');
+
+      function setFieldError(input, errEl, msg) {
+        if (msg) {
+          input.setAttribute('aria-invalid', 'true');
+          input.classList.add('border-error');
+          input.classList.remove('border-outline-variant');
+          errEl.textContent = msg;
+          errEl.classList.remove('hidden');
+        } else {
+          input.removeAttribute('aria-invalid');
+          input.classList.remove('border-error');
+          input.classList.add('border-outline-variant');
+          errEl.textContent = '';
+          errEl.classList.add('hidden');
+        }
+      }
+
+      function showFeedback(type, text) {
+        feedbackEl.classList.remove('hidden', 'bg-lime-accent-container', 'text-on-lime-accent-container', 'border-lime-accent', 'bg-error-container', 'text-on-error-container', 'border-error');
+        if (type === 'success') {
+          feedbackEl.classList.add('bg-lime-accent-container', 'text-on-lime-accent-container', 'border-lime-accent');
+        } else {
+          feedbackEl.classList.add('bg-error-container', 'text-on-error-container', 'border-error');
+        }
+        feedbackEl.textContent = text;
+      }
+
+      if (form) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          feedbackEl.classList.add('hidden');
+
+          var nameVal = nameInput.value.trim();
+          var emailVal = emailInput.value.trim();
+          var serviceVal = serviceInput.value;
+          var messageVal = messageInput.value.trim();
+          var hasError = false;
+
+          if (nameVal.length < 2) {
+            setFieldError(nameInput, nameErr, 'Please enter your name (at least 2 characters).');
+            hasError = true;
+          } else {
+            setFieldError(nameInput, nameErr, '');
+          }
+
+          var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailPattern.test(emailVal)) {
+            setFieldError(emailInput, emailErr, 'Please enter a valid email address.');
+            hasError = true;
+          } else {
+            setFieldError(emailInput, emailErr, '');
+          }
+
+          if (messageVal.length < 10) {
+            setFieldError(messageInput, messageErr, 'Please provide at least 10 characters about your project.');
+            hasError = true;
+          } else {
+            setFieldError(messageInput, messageErr, '');
+          }
+
+          if (hasError) return;
+
+          if (!supabaseClient) {
+            showFeedback('error', 'Supabase credentials are not configured yet. Add your Supabase Project URL and public anon key in SUPABASE_CONFIG, or email sanusinghseller@gmail.com directly.');
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitLabel.textContent = 'Sending...';
+
+          try {
+            var response = await supabaseClient
+              .from('contact_messages')
+              .insert([{
+                name: nameVal,
+                email: emailVal,
+                subject: serviceVal,
+                message: messageVal
+              }]);
+
+            if (response.error) {
+              throw response.error;
+            }
+
+            form.reset();
+            showFeedback('success', 'Message received. Thank you for reaching out—Sanu will reply soon.');
+          } catch (err) {
+            showFeedback('error', 'Unable to send message right now (' + (err.message || 'network error') + '). Please email sanusinghseller@gmail.com directly.');
+          } finally {
+            submitBtn.disabled = false;
+            submitLabel.textContent = 'Send message';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

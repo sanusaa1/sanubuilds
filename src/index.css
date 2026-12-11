@@ -1,56 +1,64 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1b1b1e;
+  --color-on-primary-container: #e4e1e6;
+  --color-secondary: #3e6a00;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #b9f079;
+  --color-on-secondary-container: #1e3700;
+  --color-lime-accent: #476800;
+  --color-on-lime-accent: #ffffff;
+  --color-lime-accent-container: #bff365;
+  --color-on-lime-accent-container: #131f00;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-background: #fbf8ff;
+  --color-on-background: #1a1b22;
+  --color-surface: #ffffff;
+  --color-surface-dim: #dad9e3;
+  --color-surface-bright: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f4f2fd;
+  --color-surface-container: #eeedf7;
+  --color-surface-container-high: #e8e7f1;
+  --color-surface-container-highest: #e3e1ec;
+  --color-on-surface: #1a1b22;
+  --color-surface-variant: #e4e1e7;
+  --color-on-surface-variant: #47464b;
+  --color-outline: #77767b;
+  --color-outline-variant: #c8c5cb;
+  --color-inverse-surface: #2f3038;
+  --color-inverse-on-surface: #f1effa;
+  --color-inverse-primary: #c8c5ca;
+
+  --font-display: "Mona Sans", system-ui, sans-serif;
+  --font-headline: "Mona Sans", system-ui, sans-serif;
+  --font-title: "Mona Sans", system-ui, sans-serif;
+  --font-body: "Commissioner", system-ui, sans-serif;
+  --font-label: "Commissioner", system-ui, sans-serif;
+  --font-mono: "Fragment Mono", ui-monospace, monospace;
+}
+
 @layer base {
-  :root {
-    --font-headline: 'Space Grotesk', system-ui, sans-serif;
-    --font-body: 'Geist', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-  }
-
-  html, body {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    background-color: #0f131d;
-    color: #dfe2f1;
+  html {
     font-family: var(--font-body);
-  }
-
-  body {
-    overscroll-behavior-y: none;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .pb-safe {
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-
-  .pt-safe {
-    padding-top: env(safe-area-inset-top, 0px);
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-headline);
-  }
-
-  code, pre, .font-mono {
-    font-family: var(--font-mono);
+    background-color: var(--color-background);
+    color: var(--color-on-background);
   }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-@keyframes pulse-slow {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
